@@ -44,7 +44,7 @@ a { color: inherit; text-decoration: none; }
 .brand-name span { color: #68758a; font-weight: 600; }
 .main-nav { display: flex; align-items: center; gap: 34px; margin-left: 60px; }
 .main-nav a, .header-link { color: #5b667b; font-size: 12px; font-weight: 600; transition: color .2s ease; }
-.main-nav a:hover, .header-link:hover, .footer-github:hover { color: var(--blue); }
+.main-nav a:hover, .header-link:hover, .footer-link:hover, .footer-github:hover { color: var(--blue); }
 .header-link { display: inline-flex; align-items: center; gap: 8px; color: #35435c; }
 .header-link span { font-size: 15px; }
 
@@ -216,9 +216,47 @@ h1, h2, h3, p { margin-top: 0; }
 .footer-brand .brand-mark { width: 29px; height: 29px; border-radius: 9px; }
 .footer-brand .brand-mark img { width: 25px; height: 25px; }
 .footer-brand .brand-name { font-size: 12px; }
-.site-footer > p, .footer-github { margin: 0; color: #9099a9; font-size: 9px; }
+.site-footer > p, .footer-link, .footer-github { margin: 0; color: #9099a9; font-size: 9px; }
+.footer-links { display: flex; align-items: center; gap: 20px; }
+.footer-link { font-weight: 600; }
 .footer-github { color: #66738a; font-weight: 600; }
 .footer-github span { margin-left: 4px; }
+
+.policy-main {
+  position: relative;
+  width: min(900px, calc(100% - 72px));
+  margin: 0 auto;
+  padding: 72px 0 96px;
+}
+
+.policy-main::before {
+  position: absolute;
+  z-index: -1;
+  top: -80px;
+  left: 50%;
+  width: 760px;
+  height: 430px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(84, 105, 198, .2), rgba(39, 51, 96, .08) 50%, transparent 72%);
+  content: "";
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.policy-title { margin-bottom: 38px; padding-bottom: 34px; border-bottom: 1px solid #27344b; text-align: center; }
+.policy-title .eyebrow { margin-bottom: 16px; }
+.policy-title h1 { margin: 0; color: #edf2fb; font-family: var(--display); font-size: clamp(42px, 7vw, 62px); letter-spacing: -3px; line-height: 1.1; }
+.policy-effective { margin: 16px 0 0; color: #9ca9bf; font-size: 11px; }
+.policy-document { padding: 0 54px; }
+.policy-content { color: #b3bfd2; font-size: 14px; line-height: 1.85; }
+.policy-content .policy-intro { margin-bottom: 42px; color: #d2daea; font-size: 16px; line-height: 1.85; }
+.policy-content section { margin: 38px 0 0; }
+.policy-content h2 { margin: 0 0 13px; color: #e8edf8; font-family: var(--display); font-size: 22px; letter-spacing: -.8px; line-height: 1.35; }
+.policy-content p { margin: 0 0 15px; }
+.policy-content ul { margin: 0 0 17px; padding-left: 23px; }
+.policy-content li { margin: 7px 0; padding-left: 4px; }
+.policy-content li::marker { color: #92a7ff; }
+.policy-content code { padding: 2px 5px; border: 1px solid #303d58; border-radius: 5px; background: #151f33; color: #c9d4fa; font-size: .9em; }
 
 @media (max-width: 980px) {
   .site-header, .hero { width: min(100% - 48px, 850px); }
@@ -294,7 +332,16 @@ h1, h2, h3, p { margin-top: 0; }
   .cta-actions .button { min-height: 42px; padding: 0 13px; font-size: 10px; }
   .site-footer { min-height: 110px; width: calc(100% - 40px); flex-wrap: wrap; gap: 5px 12px; padding: 18px 0; }
   .site-footer > p { order: 3; width: 100%; }
-  .footer-github { margin-left: auto; }
+  .footer-links { margin-left: auto; gap: 14px; }
+  .footer-link, .footer-github { font-size: 8px; }
+  .policy-main { width: calc(100% - 40px); padding: 52px 0 70px; }
+  .policy-title { margin-bottom: 30px; padding-bottom: 27px; }
+  .policy-title h1 { font-size: 45px; letter-spacing: -2.4px; }
+  .policy-document { padding: 0; }
+  .policy-content { font-size: 13px; line-height: 1.8; }
+  .policy-content .policy-intro { margin-bottom: 35px; font-size: 15px; }
+  .policy-content section { margin-top: 32px; }
+  .policy-content h2 { font-size: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -308,7 +355,7 @@ h1, h2, h3, p { margin-top: 0; }
 .brand-name span { color: #a7b2c8; }
 .main-nav a, .header-link { color: #a3aec2; }
 .header-link { color: #d3dbeb; }
-.main-nav a:hover, .header-link:hover, .footer-github:hover { color: #a7b7ff; }
+.main-nav a:hover, .header-link:hover, .footer-link:hover, .footer-github:hover { color: #a7b7ff; }
 
 .hero::before { background: radial-gradient(ellipse at 60% 48%, rgba(84, 105, 198, .24), rgba(39, 51, 96, .13) 48%, transparent 72%); }
 .eyebrow, .hero-copy .eyebrow { color: #9eabc4; }
@@ -385,6 +432,7 @@ h1, h2, h3, p { margin-top: 0; }
 .cta-orb::after { border-color: rgba(194, 205, 247, .1); }
 
 .site-footer > p { color: #9ba8bc; }
+.footer-link { color: #aebbd0; }
 .footer-github { color: #bdc8dc; }
 
 @media (max-width: 680px) {
